@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="bannerTitle bannerDesc">
+  <title id="bannerTitle">BogoVIA</title>
+  <desc id="bannerDesc">Rutas en bici y patineta por Bogotá. Banner animado del showcase de Cortech.</desc>
+  <defs>
+    <linearGradient id="route" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="0.55" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="panelStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0.75"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+      <stop offset="0.55" stop-color="#040814" stop-opacity="0"/>
+      <stop offset="1" stop-color="#040814" stop-opacity="0.55"/>
+    </radialGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1.2" cy="1.2" r="1.05" fill="#7dd3fc" fill-opacity="0.28"/>
+    </pattern>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="panelClip">
+      <rect x="628" y="54" width="516" height="392" rx="28"/>
+    </clipPath>
+    <path id="routePath" d="M692 372C772 372 812 214 924 222C1036 230 1064 328 1116 286C1152 258 1148 188 1104 162"/>
+    <style>
+      .dash { stroke-dasharray: 10 16; animation: march 2.4s linear infinite; }
+      .orb { transform-box: fill-box; transform-origin: center; animation: drift 8s ease-in-out infinite; }
+      .orb-b { animation-duration: 11s; animation-direction: alternate; }
+      .ring { transform-box: fill-box; transform-origin: center; animation: ping 2.8s ease-out infinite; }
+      .pin { transform-box: fill-box; transform-origin: center; animation: bob 2.6s ease-in-out infinite; }
+      @keyframes march { to { stroke-dashoffset: -156; } }
+      @keyframes drift { 50% { transform: translate(16px, -14px); } }
+      @keyframes ping { 0% { opacity: .7; transform: scale(.55); } 100% { opacity: 0; transform: scale(1.7); } }
+      @keyframes bob { 50% { transform: translateY(-5px); } }
+      @media (prefers-reduced-motion: reduce) {
+        .dash, .orb, .ring, .pin { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="500" fill="#040814"/>
+  <rect width="1200" height="500" fill="url(#dots)"/>
+  <rect width="1200" height="500" fill="url(#vignette)"/>
+
+  <circle class="orb" cx="180" cy="90" r="90" fill="#22d3ee" fill-opacity="0.14"/>
+  <circle class="orb orb-b" cx="1040" cy="420" r="120" fill="#a78bfa" fill-opacity="0.16"/>
+
+  <text x="64" y="132" fill="#22d3ee" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="4.5">CORTECH</text>
+  <text x="64" y="214" fill="#f8fafc" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="78" font-weight="700">BogoVIA</text>
+  <text x="64" y="262" fill="#ddd6fe" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="500">Rutas en bici y patineta por Bogotá</text>
+
+  <g font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600">
+    <rect x="64" y="296" width="168" height="34" rx="17" fill="#07111f" stroke="#22d3ee" stroke-opacity="0.55"/>
+    <text x="148" y="318" fill="#a5f3fc" text-anchor="middle">OpenStreetMap</text>
+    <rect x="244" y="296" width="132" height="34" rx="17" fill="#07111f" stroke="#a78bfa" stroke-opacity="0.65"/>
+    <text x="310" y="318" fill="#ddd6fe" text-anchor="middle">Guía por voz</text>
+    <rect x="388" y="296" width="108" height="34" rx="17" fill="#07111f" stroke="#22d3ee" stroke-opacity="0.45"/>
+    <text x="442" y="318" fill="#e0f2fe" text-anchor="middle">Bogotá</text>
+  </g>
+
+  <text x="64" y="390" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16">Movilidad urbana · demo en vivo</text>
+
+  <g>
+    <rect x="628" y="54" width="516" height="392" rx="28" fill="#07101c" stroke="url(#panelStroke)" stroke-width="1.5"/>
+    <g clip-path="url(#panelClip)">
+      <path d="M640 140H1130M640 210H1130M640 280H1130M640 350H1130M720 70V430M820 70V430M920 70V430M1020 70V430" fill="none" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>
+      <path d="M660 180H900M860 250H1120M700 320H980" fill="none" stroke="#164e63" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+      <use href="#routePath" fill="none" stroke="#0e7490" stroke-width="10" stroke-linecap="round"/>
+      <use href="#routePath" fill="none" stroke="url(#route)" stroke-width="4.5" stroke-linecap="round" filter="url(#glow)"/>
+      <use class="dash" href="#routePath" fill="none" stroke="#ecfeff" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
+      <g class="ring">
+        <circle cx="692" cy="372" r="16" fill="none" stroke="#22d3ee" stroke-width="2"/>
+      </g>
+      <circle cx="692" cy="372" r="6" fill="#22d3ee"/>
+      <g class="pin">
+        <path d="M1104 118c-14 0-24 10-24 23 0 16 24 36 24 36s24-20 24-36c0-13-10-23-24-23z" fill="#a78bfa"/>
+        <circle cx="1104" cy="140" r="7" fill="#040814"/>
+      </g>
+      <circle r="7" fill="#f8fafc" filter="url(#glow)">
+        <animateMotion dur="7.5s" repeatCount="indefinite" path="M692 372C772 372 812 214 924 222C1036 230 1064 328 1116 286C1152 258 1148 188 1104 162" calcMode="linear"/>
+      </circle>
+    </g>
+  </g>
+</svg>
